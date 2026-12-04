@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpendScope – Expense, Budget &amp; Spend Tracker for iPhone</title>
-<meta name="description" content="SpendScope is a simple expense, budget and spend-bucket tracker for iPhone, with receipt scanning, voice entry and 25+ money calculators.">
+<meta name="description" content="SpendScope is a simple expense, budget and spend-bucket tracker for iPhone, with receipt scanning, voice entry and 24 money calculators.">
 <meta property="og:title" content="SpendScope – Expense &amp; Budget Tracker">
 <meta property="og:description" content="Track spending, set budgets and see where your money goes.">
 <meta property="og:image" content="https://danish-sfs.github.io/icon.png">
@@ -36,9 +36,9 @@
 .final{text-align:center;padding:8px 0 56px}.final h2{font-size:1.8rem;margin:0 0 8px}.final p{color:var(--muted);margin:0}
 .shots{padding:8px 0 56px}
 .shots-wrap{position:relative}
-.shot-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:22px;background:#1c1c1c;box-shadow:0 18px 40px rgba(0,0,0,.18);scrollbar-width:none}
+.shot-strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 24px}
 .shot-strip::-webkit-scrollbar{display:none}
-.shot-strip img{height:540px;width:auto;flex:0 0 auto;scroll-snap-align:start;display:block}
+.shot-strip img{height:560px;width:auto;flex:0 0 auto;scroll-snap-align:start;display:block;border-radius:22px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
 .shot-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:#2a2420;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
 .shot-nav.prev{left:-14px}.shot-nav.next{right:-14px}
 .shot-nav:hover{background:#fff}
@@ -80,15 +80,11 @@
     <div class="shots-wrap">
       <button class="shot-nav prev" aria-label="Previous screenshots">&#8249;</button>
       <div class="shot-strip" tabindex="0">
-      <img src="/screenshots/1.jpg" alt="SpendScope app splash screen" width="600" height="1300" loading="eager">
-      <img src="/screenshots/2.jpg" alt="SpendScope – simplify your financial management" width="600" height="1300" loading="eager">
-      <img src="/screenshots/3.jpg" alt="Monthly income, expense and balance overview" width="600" height="1300" loading="eager">
-      <img src="/screenshots/4.jpg" alt="Transaction list with categories" width="600" height="1300" loading="lazy">
-      <img src="/screenshots/5.jpg" alt="Adding a new expense or income" width="600" height="1300" loading="lazy">
-      <img src="/screenshots/6.jpg" alt="Built-in financial calculators" width="600" height="1300" loading="lazy">
-      <img src="/screenshots/7.jpg" alt="EMI calculator with interest breakdown" width="600" height="1300" loading="lazy">
-      <img src="/screenshots/8.jpg" alt="Settings: categories, budgets, accounts and dark mode" width="600" height="1300" loading="lazy">
-      <img src="/screenshots/9.jpg" alt="Customise reminders, passcode and currency" width="600" height="1300" loading="lazy">
+        <img src="/screenshots/01-spending.jpg" alt="Spending overview with balance, income, expense and category breakdown" width="600" height="1304" loading="eager">
+        <img src="/screenshots/02-transactions.jpg" alt="Transactions list grouped by day" width="600" height="1304" loading="eager">
+        <img src="/screenshots/03-spend-bucket.jpg" alt="Spend Buckets for trips and goals" width="600" height="1304" loading="eager">
+        <img src="/screenshots/04-calculators.jpg" alt="Built-in money calculators" width="600" height="1304" loading="lazy">
+        <img src="/screenshots/05-settings.jpg" alt="Settings with offline backup and transfer" width="600" height="1304" loading="lazy">
       </div>
       <button class="shot-nav next" aria-label="Next screenshots">&#8250;</button>
     </div>
@@ -103,7 +99,7 @@
       <div class="feat"><div class="ic">🪣</div><h3>Spend buckets</h3><p>Group spending for a trip, event or project and track each bucket on its own.</p></div>
       <div class="feat"><div class="ic">🧾</div><h3>Scan receipts</h3><p>Snap a receipt and SpendScope reads it for you. Text is recognised right on your device.</p></div>
       <div class="feat"><div class="ic">🎙️</div><h3>Add by voice</h3><p>Just say what you spent and SpendScope fills in the transaction.</p></div>
-      <div class="feat"><div class="ic">🧮</div><h3>25+ money calculators</h3><p>EMI, SIP, FD, RD, PPF, GST, loan eligibility, inflation, currency converter and more.</p></div>
+      <div class="feat"><div class="ic">🧮</div><h3>24 money calculators</h3><p>EMI, SIP, FD, RD, PPF, GST, loan eligibility, inflation, currency converter and more.</p></div>
       <div class="feat"><div class="ic">🔁</div><h3>Future transactions &amp; reminders</h3><p>Schedule upcoming payments and get reminded so nothing slips.</p></div>
       <div class="feat"><div class="ic">🔒</div><h3>Private by design</h3><p>Your data stays on your device. Lock the app with a passcode or Face ID.</p></div>
       <div class="feat"><div class="ic">💾</div><h3>Backup &amp; transfer</h3><p>Export your data to a backup file and restore it on a new phone anytime.</p></div>
