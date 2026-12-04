@@ -10,7 +10,7 @@
 <main>
   <p><a href="/">← SpendScope</a></p>
   <h1>Privacy Policy</h1>
-  <p class="muted">Effective date: December 4, 2026</p>
+  <p class="muted">Effective date: December 4, 2026 (last updated December 4, 2026)</p>
 
   <p>This policy explains what information the SpendScope iOS app ("SpendScope", "we") handles, why, and the choices you have.</p>
 
@@ -23,14 +23,29 @@
   <h2>Optional backups</h2>
   <p>You can export or import backup files yourself. If you choose to back up to Dropbox, the file is sent to your own Dropbox account under Dropbox's privacy policy; we do not receive it.</p>
 
-  <h2>Advertising</h2>
-  <p>The free version of SpendScope shows ads served by Google AdMob. AdMob may collect device information, an advertising identifier (if you allow it), approximate location based on IP address, and ad interaction data to serve and measure ads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>. SpendScope Pro removes ads.</p>
+  <h2>Advertising (Google AdMob)</h2>
+  <p>The free version of SpendScope shows banner, interstitial and optional rewarded ads served by Google AdMob. To serve, limit and measure these ads, AdMob may collect:</p>
+  <ul>
+    <li>device and app information (device model, OS version, app version, IDFV);</li>
+    <li>approximate location derived from your IP address;</li>
+    <li>ad interaction data (ads shown, taps, views) and diagnostic data about ad performance.</li>
+  </ul>
+  <p>SpendScope does not ask for App Tracking Transparency permission, so the Apple advertising identifier (IDFA) is not available to AdMob and we do not track you across other companies' apps or websites. Ads may still be based on the context of the app. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+  <p>Upgrading to SpendScope Pro removes all ads, and no further ad requests are made while Pro is active.</p>
 
   <h2>Crash reports</h2>
   <p>We use Firebase Crashlytics to receive crash reports (device model, OS version, app state at the time of the crash) so we can fix bugs. These reports do not include your financial entries.</p>
 
-  <h2>Purchases</h2>
-  <p>SpendScope Pro subscriptions and purchases are processed by Apple. We do not receive your payment details; we only receive confirmation of whether your purchase is active.</p>
+  <h2>In-app purchases and subscriptions</h2>
+  <p>SpendScope Pro is offered as an auto-renewable subscription (monthly or yearly) or as a one-time lifetime purchase. All payments are processed by Apple through your Apple ID; we never receive your card or payment details.</p>
+  <ul>
+    <li>Payment is charged to your Apple ID account when you confirm the purchase.</li>
+    <li>Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends, at the price shown at purchase.</li>
+    <li>You can manage or cancel your subscription at any time in your device's Settings &gt; Apple ID &gt; Subscriptions. Cancelling stops future renewals; Pro stays active until the end of the period already paid for.</li>
+    <li>Refunds are handled by Apple under its own policies.</li>
+  </ul>
+  <p>To unlock Pro on your device, the app reads your purchase status (which product is active and when it expires) from Apple's StoreKit. This status stays on your device and is not sent to our servers.</p>
+  <p>Subscriptions are also subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement (Terms of Use)</a>.</p>
 
   <h2>Device permissions</h2>
   <ul>
@@ -41,7 +56,7 @@
   <p>You can change these permissions any time in iOS Settings.</p>
 
   <h2>Data sharing</h2>
-  <p>We do not sell your personal data. Data is shared only with the service providers listed above (Supabase, Google AdMob, Firebase Crashlytics, Apple, and Dropbox if you choose it) to operate the app.</p>
+  <p>We do not sell your personal data. Data is shared only with the service providers listed above (Supabase for sync, Google AdMob for ads, Firebase Crashlytics for crash reports, Apple for purchases and speech recognition, and Dropbox if you choose it) to operate the app. We do not use your data for tracking.</p>
 
   <h2>Children</h2>
   <p>SpendScope is not directed at children under 13, and we do not knowingly collect their personal information.</p>
