@@ -3,130 +3,383 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpendScope – Expense, Budget &amp; Spend Tracker for iPhone</title>
-<meta name="description" content="SpendScope is a simple expense, budget and spend-bucket tracker for iPhone, with receipt scanning, voice entry and 24 money calculators.">
-<meta property="og:title" content="SpendScope – Expense &amp; Budget Tracker">
-<meta property="og:description" content="Track spending, set budgets and see where your money goes.">
-<meta property="og:image" content="https://danish-sfs.github.io/icon.png">
-<link rel="icon" href="/icon.png">
-<link rel="apple-touch-icon" href="/icon.png">
-<link rel="stylesheet" href="/style.css">
+<title>SpendScope – Know where every rupee goes</title>
+<meta name="description" content="SpendScope is a personal finance tracker: track expenses and income, set budgets, plan spend buckets, scan receipts and use 24 money calculators.">
+<meta property="og:title" content="SpendScope – Know where every rupee goes">
+<meta property="og:description" content="Track expenses and income, manage budgets, organize spend buckets and take control of your money.">
+<meta property="og:image" content="https://danish-sfs.github.io/assets/icon.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;color:var(--text);text-decoration:none}
-.brand img{width:36px;height:36px;border-radius:9px}
-.nav-links{display:flex;align-items:center}.nav-links a{margin-left:20px;color:var(--muted);text-decoration:none;font-size:.95rem}
-.nav-links a:hover{color:var(--accent)}
-.nav-links .badge{margin-left:20px;color:#fff}.nav-links .badge:hover{color:#fff}
-.hero{text-align:center;padding:64px 0 56px}
-.hero img{width:120px;height:120px;border-radius:28px;box-shadow:0 12px 32px rgba(239,107,95,.25)}
-.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;margin:28px 0 14px;letter-spacing:-.02em}
-.hero p{font-size:1.2rem;color:var(--muted);max-width:560px;margin:0 auto}
-.badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:12px;padding:8px 20px 8px 16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.badge:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
-.badge svg{width:28px;height:28px;fill:#fff}
-.badge span{display:flex;flex-direction:column;line-height:1.1;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif}
-.badge small{font-size:.72rem;letter-spacing:.02em}
-.badge b{font-size:1.55rem;font-weight:600;letter-spacing:-.02em}
-.badge.lg{margin-top:32px;padding:10px 24px 10px 18px}
-.badge.lg svg{width:34px;height:34px}
-.badge.lg small{font-size:.8rem}.badge.lg b{font-size:1.8rem}
-.badge.sm{padding:5px 14px 5px 12px;border-radius:9px}.badge.sm svg{width:18px;height:18px}.badge.sm small{font-size:.55rem}.badge.sm b{font-size:1rem}
-.final{text-align:center;padding:8px 0 56px}.final h2{font-size:1.8rem;margin:0 0 8px}.final p{color:var(--muted);margin:0}
-.shots{padding:8px 0 56px}
-.shots-wrap{position:relative}
-.shot-strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 24px}
-.shot-strip::-webkit-scrollbar{display:none}
-.shot-strip img{height:560px;width:auto;flex:0 0 auto;scroll-snap-align:start;display:block;border-radius:22px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
-.shot-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:#2a2420;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
-.shot-nav.prev{left:-14px}.shot-nav.next{right:-14px}
-.shot-nav:hover{background:#fff}
-@media (max-width:560px){.shot-strip img{height:420px}.shot-nav{display:none}.shot-strip{border-radius:16px}}
-.note{margin-top:12px;font-size:.9rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;padding:16px 0 48px}
-.feat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px}
-.feat .ic{font-size:1.6rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#fde8e3;border-radius:12px;margin-bottom:14px}
-.feat h3{margin:0 0 6px;font-size:1.08rem}
-.feat p{margin:0;color:var(--muted);font-size:.97rem}
-.section-title{text-align:center;font-size:1.8rem;margin:24px 0 8px}
-.section-sub{text-align:center;color:var(--muted);margin:0 0 24px}
-.pro{background:linear-gradient(135deg,#ef6b5f,#f29a6b);color:#fff;border-radius:24px;padding:40px 32px;text-align:center;margin:16px 0 56px}
-.pro h2{color:#fff;font-size:1.7rem;margin:0 0 10px}
-.pro p{color:#fff;opacity:.95;max-width:560px;margin:0 auto}
-.foot{border-top:1px solid var(--border);padding:28px 0 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem}
-.foot a{color:var(--muted);margin-right:18px}
-@media (max-width:560px){.nav-links .badge,.nav-links a[href="#features"],.nav-links a[href="#screenshots"]{display:none}.nav-links{display:flex;align-items:center}.nav-links a{margin-left:12px}.hero{padding:40px 0}}
+:root{
+  --bg:#fbf6f0;--card:#fffdfa;--ink:#2b1d14;--ink2:#5b4a3e;--muted:#8a7a6d;
+  --accent:#c4875a;--accent-d:#a96c41;--accent-l:#f3e4d6;--line:#efe3d6;
+  --green:#4f9a6b;--red:#d8574a;
+  --shadow:0 1px 2px rgba(60,35,15,.04),0 8px 28px rgba(60,35,15,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,240,.85);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.4rem;letter-spacing:-.02em}
+.brand img{width:40px;height:40px;border-radius:11px}
+.links{display:flex;gap:40px;font-weight:500;color:var(--ink2)}
+.links a:hover{color:var(--accent-d)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-radius:12px;padding:11px 20px;transition:.2s}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(196,135,90,.3)}
+.btn-accent:hover{background:var(--accent-d)}
+
+.hero{position:relative;padding:64px 0 40px;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-180px;top:-120px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,#f1dfcd 0%,rgba(241,223,205,0) 68%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.pill{display:inline-block;background:var(--accent-l);color:var(--accent-d);font-weight:600;font-size:.88rem;padding:7px 16px;border-radius:999px}
+h1{font-size:clamp(2.5rem,5.4vw,4.1rem);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin:22px 0}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;left:0;bottom:-.16em;width:100%;height:.3em}
+.lead{font-size:1.12rem;color:var(--ink2);max-width:470px}
+.stores{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 38px}
+.store{display:flex;align-items:center;gap:11px;background:#111;color:#fff;border-radius:11px;padding:9px 20px 9px 15px;min-width:168px;transition:.2s;position:relative}
+.store:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.store small{display:block;font-size:.68rem;line-height:1.2;opacity:.9}
+.store b{display:block;font-size:1.32rem;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.store .soon{position:absolute;top:-9px;right:-8px;background:var(--accent);color:#fff;font-size:.64rem;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
+.store.disabled{cursor:default}
+.store.disabled:hover{transform:none;box-shadow:none}
+.mini{display:flex;gap:44px;flex-wrap:wrap}
+.mini div{display:flex;flex-direction:column;gap:8px;font-weight:600;color:var(--ink2)}
+.mini svg{font-size:1.9rem;color:var(--accent)}
+
+.phones{position:relative;height:560px}
+.phone{position:absolute;background:#1c1a19;border-radius:46px;padding:11px;box-shadow:0 40px 70px -20px rgba(70,40,15,.35),inset 0 0 0 2px #3a3633}
+.phone .scr{background:#fffdfa;border-radius:36px;overflow:hidden;height:100%;position:relative;font-size:11px;color:var(--ink)}
+.phone .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:24px;background:#1c1a19;border-radius:14px;z-index:2}
+.p1{width:276px;height:560px;left:4%;top:0;z-index:2;transform:rotate(-2deg)}
+.p2{width:258px;height:510px;right:2%;top:36px;transform:rotate(4deg)}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 0;font-weight:700;font-size:10px}
+.sb span:last-child{letter-spacing:2px}
+.ah{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 8px}
+.ah .lg{display:flex;align-items:center;gap:7px;font-weight:800;font-size:12.5px}
+.ah img{width:20px;height:20px;border-radius:6px}
+.pad{padding:0 16px}
+.lbl{color:var(--muted);font-size:9.5px;margin-top:4px}
+.bal{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 9px;display:flex;gap:7px;align-items:center}
+.tile b{display:block;font-size:11px}
+.tile span{color:var(--muted);font-size:8.5px}
+.up{color:var(--green)}.dn{color:var(--red)}
+.donut{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.donut .ring{width:86px;height:86px;border-radius:50%;background:conic-gradient(#c4875a 0 28%,#e2a66f 0 48%,#ecc39c 0 62%,#d9b89a 0 74%,#f3e2d2 0 100%);display:grid;place-items:center;flex:none}
+.donut .ring div{width:58px;height:58px;background:#fff;border-radius:50%;display:grid;place-items:center;align-content:center;text-align:center;font-weight:800;font-size:10.5px;line-height:1.1}
+.donut .ring small{font-weight:500;font-size:7px;color:var(--muted);display:block}
+.legend{flex:1;display:grid;gap:4px;font-size:8.5px}
+.legend p{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px}
+.sec{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:10.5px;margin:10px 0 6px}
+.sec a{color:var(--accent);font-weight:600;font-size:8.5px}
+.tx{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #f4ebe1}
+.ic{border-radius:8px;background:var(--accent-l);color:var(--accent-d);display:grid;place-items:center;flex:none}
+.tx .ic{width:26px;height:26px;font-size:13px}
+.tx>div:not(.ic){flex:1}
+.tx b{display:block;font-size:10px}
+.tx span{color:var(--muted);font-size:8px}
+.tx em{font-style:normal;font-weight:700;font-size:10px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:8px 6px 18px;border-top:1px solid var(--line);background:#fffdfa;font-size:7px;color:var(--muted)}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabbar svg{font-size:13px}
+.tabbar .on{color:var(--accent-d)}
+.tabbar .on svg{background:var(--accent);color:#fff;border-radius:7px;padding:3px;width:20px;height:20px}
+.bk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.bk .ic{width:30px;height:30px;border-radius:9px;font-size:15px}
+.bk>div:not(.ic){flex:1}
+.bk b{display:block;font-size:10.5px}
+.bk span{color:var(--muted);font-size:8.5px}
+.bar{height:4px;border-radius:4px;background:#f1e7dc;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar.g i{background:var(--green)}
+
+section{padding:72px 0}
+.h2{text-align:center;font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.sub{text-align:center;color:var(--ink2);font-size:1.08rem;margin-top:6px}
+.shots{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:44px}
+.shot{text-align:center}
+.shot .stage{background:linear-gradient(180deg,#f8efe5,#f3e6d8);border-radius:26px;padding:18px 14px}
+.shot img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 36px -16px rgba(70,40,15,.4);transition:transform .25s}
+.shot:hover img{transform:translateY(-4px)}
+.shot figcaption{font-size:1.02rem;margin-top:14px;font-weight:700}
+.seg{display:flex;background:#f4ebe1;border-radius:8px;padding:2px;margin-bottom:8px}
+.seg span{flex:1;text-align:center;font-size:7.5px;padding:4px 0;border-radius:6px;color:var(--muted)}
+.seg span.on{background:#fff;color:var(--ink);font-weight:700}
+.calc{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;margin-bottom:6px;font-size:8.5px;font-weight:600}
+.calc .ic{width:20px;height:20px;border-radius:6px;font-size:11px}
+.calc span{flex:1}
+.calc svg.chev{color:var(--muted)}
+.day{color:var(--muted);font-size:7.5px;margin:6px 0 0;font-weight:600}
+
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;display:flex;gap:16px;box-shadow:var(--shadow);transition:.25s}
+.fc:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(60,35,15,.1)}
+.fc>svg{font-size:2rem;color:var(--accent);margin-top:2px}
+.fc h3{font-size:1.02rem;font-weight:700;line-height:1.3;margin-bottom:6px}
+.fc p{color:var(--ink2);font-size:.88rem;line-height:1.5}
+
+.pro{background:linear-gradient(110deg,#b57a4e,#c99167 55%,#b77d51);color:#fff;border-radius:28px;padding:36px 40px;display:grid;grid-template-columns:auto 1.1fr 1px 1.2fr auto;gap:30px;align-items:center;box-shadow:0 24px 50px -20px rgba(150,90,45,.55);position:relative;overflow:hidden}
+.pro:after{content:"";position:absolute;right:-80px;top:-120px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.crown{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:2rem}
+.pro h2{font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+.pro p{opacity:.92;margin-top:4px}
+.pro .div{width:1px;align-self:stretch;background:rgba(255,255,255,.3)}
+.pro ul{list-style:none;display:grid;gap:10px}
+.pro li{display:flex;align-items:center;gap:10px;font-weight:500}
+.pro li svg{font-size:1.25rem}
+.btn-white{background:#fff;color:var(--ink);padding:14px 24px;border-radius:14px;position:relative;z-index:1;white-space:nowrap}
+.btn-white:hover{transform:translateX(2px)}
+
+.dl{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:0 48px}
+.dl h2{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:800;letter-spacing:-.03em}
+.dl p{color:var(--ink2);font-size:1.08rem;margin-top:4px}
+.dl .stores{margin:0}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer a:hover{color:var(--accent-d)}
+
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr}
+  .phones{max-width:560px;margin:0 auto;width:100%}
+  .shots{grid-template-columns:repeat(3,1fr)}
+  .feat{grid-template-columns:repeat(2,1fr)}
+  .pro{grid-template-columns:auto 1fr}
+  .pro .div{display:none}
+  .pro ul,.pro .btn-white{grid-column:1/-1}
+  .pro .btn-white{justify-self:start}
+  .dl{padding:0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .links{display:none}
+  .nav .btn{padding:9px 14px;font-size:.9rem}
+  .hero{padding-top:40px}
+  .phones{height:470px}
+  .p1{width:232px;height:470px;left:0}
+  .p2{width:212px;height:420px;right:0;top:40px}
+  .shots{grid-template-columns:repeat(2,1fr);gap:14px}
+  .feat{grid-template-columns:1fr}
+  .pro{padding:28px 24px}
+  .mini{gap:26px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="nav">
-    <a class="brand" href="/"><img src="/icon.png" alt="">SpendScope</a>
-    <div class="nav-links"><a href="#screenshots">Screenshots</a><a href="#features">Features</a><a href="/support/">Support</a><a href="/privacy-policy/">Privacy</a><a class="badge sm" href="https://apps.apple.com/app/id6739803398" aria-label="Download SpendScope on the App Store"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a></div>
-  </nav>
 
-  <header class="hero">
-    <img src="/icon.png" alt="SpendScope app icon">
-    <h1>Know where every rupee goes.</h1>
-    <p>SpendScope is a simple expense, budget and spend-bucket tracker for iPhone. Add a transaction in seconds and see your spending clearly.</p>
-    <a class="badge lg" href="https://apps.apple.com/app/id6739803398" aria-label="Download SpendScope on the App Store"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-    <div class="note">Free to download · Works offline · No account needed</div>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5"/><path d="M21 11v4h-4a2 2 0 0 1 0-4z"/></symbol>
+  <symbol id="pie" viewBox="0 0 24 24"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 2v20l2-1.5L9 22l2-1.5L13 22l2-1.5L17 22l2-1.5V2l-2 1.5L15 2l-2 1.5L11 2 9 3.5 7 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M12 13v8M8 17l4-4 4 4"/><path d="M20.4 18A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 4 16.3"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3M7 10l5 5 5-5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="crown" viewBox="0 0 24 24"><path d="M2 8l4 10h12l4-10-6 4-4-7-4 7z"/><path d="M6 21h12"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+  <symbol id="fork" viewBox="0 0 24 24"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6M3 12h18"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="arrowup" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="arrowdn" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="apple" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.200.9 1.2 1.9 2.6 3.2 2.6 1.300-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="#34a853" d="M3.6 1.8 13.4 12l-9.8 10.2c-.3-.2-.6-.6-.6-1.1V2.900c0-.5.2-.9.6-1.1z"/><path stroke="none" fill="#fbbc04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.700 0 2.3z"/><path stroke="none" fill="#ea4335" d="M16.8 15.4 13.4 12l-9.8 10.2c.4.3 1 .3 1.6 0z"/><path stroke="none" fill="#4285f4" d="M16.8 8.6 5.2 1.9c-.6-.3-1.2-.3-1.6-.1L13.4 12z"/></symbol>
+</svg>
 
-  <section class="shots" id="screenshots">
-    <h2 class="section-title">See it in action</h2>
-    <p class="section-sub">A quick look at SpendScope on iPhone.</p>
-    <div class="shots-wrap">
-      <button class="shot-nav prev" aria-label="Previous screenshots">&#8249;</button>
-      <div class="shot-strip" tabindex="0">
-        <img src="/screenshots/01-spending.jpg" alt="Spending overview with balance, income, expense and category breakdown" width="600" height="1304" loading="eager">
-        <img src="/screenshots/02-add-transaction.jpg" alt="Adding an expense with the built-in keypad" width="600" height="1304" loading="eager">
-        <img src="/screenshots/03-transactions.jpg" alt="Transactions list grouped by day" width="600" height="1304" loading="eager">
-        <img src="/screenshots/04-spend-bucket.jpg" alt="Spend Buckets for trips and goals" width="600" height="1304" loading="lazy">
-        <img src="/screenshots/05-calculators.jpg" alt="Built-in money calculators" width="600" height="1304" loading="lazy">
-        <img src="/screenshots/06-dark-mode.jpg" alt="Spending overview in dark mode" width="600" height="1304" loading="lazy">
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="">SpendScope</a>
+    <nav class="links">
+      <a href="#screens">Screenshots</a>
+      <a href="#features">Features</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <a class="btn btn-accent" href="https://apps.apple.com/app/id6739803398"><svg class="i"><use href="#download"/></svg>Download App</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">Personal Finance Tracker</span>
+      <h1>Know where<br>every <span class="u">rupee<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M4 14 C 60 4, 140 4, 196 12" stroke="#c4875a" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span> goes.</h1>
+      <p class="lead">Track your expenses and income, manage budgets, organize spend buckets, and take control of your money with SpendScope.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6739803398" aria-label="Download on the App Store">
+          <svg class="i" style="font-size:2rem"><use href="#apple"/></svg>
+          <div><small>Download on the</small><b>App Store</b></div>
+        </a>
+        <div class="store disabled" aria-label="Google Play, coming soon">
+          <span class="soon">COMING SOON</span>
+          <svg class="i" style="font-size:1.8rem"><use href="#play"/></svg>
+          <div><small>GET IT ON</small><b>Google Play</b></div>
+        </div>
       </div>
-      <button class="shot-nav next" aria-label="Next screenshots">&#8250;</button>
+      <div class="mini">
+        <div><svg class="i"><use href="#wallet"/></svg>Track Spending</div>
+        <div><svg class="i"><use href="#pie"/></svg>Set Budgets</div>
+        <div><svg class="i"><use href="#layers"/></svg>Spend Buckets</div>
+      </div>
     </div>
-  </section>
 
-  <section id="features">
-    <h2 class="section-title">Everything you need to manage money</h2>
-    <p class="section-sub">Simple enough for every day, powerful enough to plan ahead.</p>
-    <div class="grid">
-      <div class="feat"><div class="ic">💸</div><h3>Track expenses &amp; income</h3><p>Log transactions with categories and accounts, and see where your money goes over any time period.</p></div>
-      <div class="feat"><div class="ic">🎯</div><h3>Budgets</h3><p>Set budgets and keep an eye on how much you have left before the month runs out.</p></div>
-      <div class="feat"><div class="ic">🪣</div><h3>Spend buckets</h3><p>Group spending for a trip, event or project and track each bucket on its own.</p></div>
-      <div class="feat"><div class="ic">🧾</div><h3>Scan receipts</h3><p>Snap a receipt and SpendScope reads it for you. Text is recognised right on your device.</p></div>
-      <div class="feat"><div class="ic">🎙️</div><h3>Add by voice</h3><p>Just say what you spent and SpendScope fills in the transaction.</p></div>
-      <div class="feat"><div class="ic">🧮</div><h3>24 money calculators</h3><p>EMI, SIP, FD, RD, PPF, GST, loan eligibility, inflation, currency converter and more.</p></div>
-      <div class="feat"><div class="ic">🔁</div><h3>Future transactions &amp; reminders</h3><p>Schedule upcoming payments and get reminded so nothing slips.</p></div>
-      <div class="feat"><div class="ic">🔒</div><h3>Private by design</h3><p>Your data stays on your device. Lock the app with a passcode or Face ID.</p></div>
-      <div class="feat"><div class="ic">💾</div><h3>Backup &amp; transfer</h3><p>Export your data to a backup file and restore it on a new phone anytime.</p></div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>9:41</span><span>●●●</span></div>
+        <div class="ah"><div class="lg"><img src="/assets/icon.png" alt="">SpendScope</div><svg class="i" style="font-size:13px"><use href="#bell"/></svg></div>
+        <div class="pad">
+          <div class="lbl">Total Balance</div>
+          <div class="bal">₹1,24,500</div>
+          <div class="row2">
+            <div class="tile"><svg class="i up" style="font-size:14px"><use href="#arrowup"/></svg><div><span>Income</span><b>₹1,80,000</b></div></div>
+            <div class="tile"><svg class="i dn" style="font-size:14px"><use href="#arrowdn"/></svg><div><span>Expenses</span><b>₹55,500</b></div></div>
+          </div>
+          <div class="sec">This Month</div>
+          <div class="donut">
+            <div class="ring"><div>₹55,500<small>Expenses</small></div></div>
+            <div class="legend">
+              <p><span><i style="background:#c4875a"></i>Food &amp; Dining</span><b>28%</b></p>
+              <p><span><i style="background:#e2a66f"></i>Shopping</span><b>20%</b></p>
+              <p><span><i style="background:#ecc39c"></i>Transport</span><b>14%</b></p>
+              <p><span><i style="background:#d9b89a"></i>Bills</span><b>12%</b></p>
+              <p><span><i style="background:#f3e2d2"></i>Others</span><b>26%</b></p>
+            </div>
+          </div>
+          <div class="sec">Recent Transactions<a>View All</a></div>
+          <div class="tx"><div class="ic"><svg class="i"><use href="#cart"/></svg></div><div><b>Groceries</b><span>Today, 10:24 AM</span></div><em>-₹2,450</em></div>
+          <div class="tx"><div class="ic"><svg class="i"><use href="#fork"/></svg></div><div><b>Restaurant</b><span>Yesterday, 8:10 PM</span></div><em>-₹1,200</em></div>
+        </div>
+        <div class="tabbar">
+          <div class="on"><svg class="i"><use href="#home"/></svg>Home</div>
+          <div><svg class="i"><use href="#list"/></svg>Transactions</div>
+          <div><svg class="i"><use href="#pie"/></svg>Budgets</div>
+          <div><svg class="i"><use href="#layers"/></svg>Buckets</div>
+          <div><svg class="i"><use href="#grid"/></svg>More</div>
+        </div>
+      </div></div>
+
+      <div class="phone p2"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>9:30</span><span>●●●</span></div>
+        <div class="ah"><div class="lg"><img src="/assets/icon.png" alt="">SpendScope</div><svg class="i" style="font-size:13px"><use href="#bell"/></svg></div>
+        <div class="pad">
+          <div class="sec">My Spend Buckets<a>View All</a></div>
+          <div class="bk"><div class="ic"><svg class="i"><use href="#bag"/></svg></div><div><b>Daily Living</b><span>₹18,000 / ₹25,000</span><div class="bar g"><i style="width:72%"></i></div></div></div>
+          <div class="bk"><div class="ic"><svg class="i"><use href="#plane"/></svg></div><div><b>Travel</b><span>₹12,000 / ₹40,000</span><div class="bar g"><i style="width:30%"></i></div></div></div>
+          <div class="bk"><div class="ic"><svg class="i"><use href="#cart"/></svg></div><div><b>Shopping</b><span>₹6,500 / ₹15,000</span><div class="bar g"><i style="width:43%"></i></div></div></div>
+          <div class="sec">Budgets<a>View All</a></div>
+          <div class="bk"><div class="ic"><svg class="i"><use href="#fork"/></svg></div><div><b>Food &amp; Dining</b><span>₹8,400 / ₹12,000</span><div class="bar"><i style="width:70%"></i></div></div></div>
+          <div class="bk"><div class="ic"><svg class="i"><use href="#car"/></svg></div><div><b>Transport</b><span>₹4,200 / ₹6,000</span><div class="bar"><i style="width:70%"></i></div></div></div>
+        </div>
+        <div class="tabbar">
+          <div class="on"><svg class="i"><use href="#home"/></svg>Home</div>
+          <div><svg class="i"><use href="#list"/></svg>Transactions</div>
+          <div><svg class="i"><use href="#pie"/></svg>Budgets</div>
+          <div><svg class="i"><use href="#layers"/></svg>Buckets</div>
+          <div><svg class="i"><use href="#grid"/></svg>More</div>
+        </div>
+      </div></div>
     </div>
-  </section>
-
-  <section class="pro">
-    <h2>SpendScope Pro</h2>
-    <p>Go ad-free and unlock every feature with a monthly, yearly or one-time lifetime plan.</p>
-  </section>
-
-  <section class="final">
-    <h2>Start tracking today</h2>
-    <p>Free on iPhone. Takes less than a minute to set up.</p>
-    <a class="badge lg" href="https://apps.apple.com/app/id6739803398" aria-label="Download SpendScope on the App Store"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-  </section>
-
-  <footer class="foot">
-    <div><a href="/support/">Support</a><a href="/privacy-policy/">Privacy Policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></div>
-    <div>© 2026 SpendScope · <a href="mailto:ignitedcodeart@gmail.com" style="margin:0">ignitedcodeart@gmail.com</a></div>
-  </footer>
+  </div>
 </div>
-<script>
-document.querySelectorAll('.shots-wrap').forEach(function(w){var s=w.querySelector('.shot-strip');
-w.querySelector('.prev').onclick=function(){s.scrollBy({left:-s.clientWidth*0.8})};
-w.querySelector('.next').onclick=function(){s.scrollBy({left:s.clientWidth*0.8})};});
-</script>
+
+<section id="screens">
+  <div class="wrap">
+    <h2 class="h2">Explore SpendScope</h2>
+    <p class="sub">A simple and powerful way to manage your money.</p>
+    <div class="shots">
+      <figure class="shot"><div class="stage"><img src="/screenshots/01-spending.jpg" alt="Spending overview with balance, income, expense and category breakdown" width="600" height="1304" loading="eager"></div><figcaption>Dashboard</figcaption></figure>
+      <figure class="shot"><div class="stage"><img src="/screenshots/02-add-transaction.jpg" alt="Adding an expense with the built-in keypad" width="600" height="1304" loading="eager"></div><figcaption>Add Transaction</figcaption></figure>
+      <figure class="shot"><div class="stage"><img src="/screenshots/03-transactions.jpg" alt="Transactions list grouped by day" width="600" height="1304" loading="eager"></div><figcaption>Transactions</figcaption></figure>
+      <figure class="shot"><div class="stage"><img src="/screenshots/04-spend-bucket.jpg" alt="Spend Buckets for trips and goals" width="600" height="1304" loading="lazy"></div><figcaption>Spend Buckets</figcaption></figure>
+      <figure class="shot"><div class="stage"><img src="/screenshots/05-calculators.jpg" alt="Built-in money calculators" width="600" height="1304" loading="lazy"></div><figcaption>Calculators</figcaption></figure>
+      <figure class="shot"><div class="stage"><img src="/screenshots/06-dark-mode.jpg" alt="Spending overview in dark mode" width="600" height="1304" loading="lazy"></div><figcaption>Dark Mode</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:8px">
+  <div class="wrap">
+    <h2 class="h2">Everything you need for better money management</h2>
+    <div class="feat">
+      <div class="fc"><svg class="i"><use href="#wallet"/></svg><div><h3>Expense &amp; Income Tracking</h3><p>Record and categorize your transactions easily.</p></div></div>
+      <div class="fc"><svg class="i"><use href="#pie"/></svg><div><h3>Smart Budgets</h3><p>Set monthly budgets and stay on track.</p></div></div>
+      <div class="fc"><svg class="i"><use href="#layers"/></svg><div><h3>Spend Buckets</h3><p>Plan for specific goals like travel, shopping and more.</p></div></div>
+      <div class="fc"><svg class="i"><use href="#receipt"/></svg><div><h3>Receipt Scanning</h3><p>Scan receipts and add expenses in seconds.</p></div></div>
+      <div class="fc"><svg class="i"><use href="#mic"/></svg><div><h3>Voice Transactions</h3><p>Add your expenses with just your voice.</p></div></div>
+      <div class="fc"><svg class="i"><use href="#calc"/></svg><div><h3>24 Money Calculators</h3><p>Useful calculators for loans, SIP, FD, GST and more.</p></div></div>
+      <div class="fc"><svg class="i"><use href="#cal"/></svg><div><h3>Future Payment Reminders</h3><p>Never miss a bill or recurring payment.</p></div></div>
+      <div class="fc"><svg class="i"><use href="#cloud"/></svg><div><h3>Privacy &amp; Backup</h3><p>Your data stays on your device, with easy backup and transfer when you switch phones.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="pro">
+      <div class="crown"><svg class="i"><use href="#crown"/></svg></div>
+      <div><h2>SpendScope Pro</h2><p>Unlock premium features and take full control of your finances.</p></div>
+      <div class="div"></div>
+      <ul>
+        <li><svg class="i"><use href="#check"/></svg>100% ad-free experience</li>
+        <li><svg class="i"><use href="#check"/></svg>Unlimited accounts and spend buckets</li>
+        <li><svg class="i"><use href="#check"/></svg>Instant PDF &amp; CSV exports</li>
+      </ul>
+      <a class="btn btn-white" href="https://apps.apple.com/app/id6739803398">Upgrade to Pro <svg class="i"><use href="#chev"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap dl">
+    <div><h2>Download SpendScope Today</h2><p>Start tracking, budgeting and managing your money smarter.</p></div>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/app/id6739803398" aria-label="Download on the App Store">
+        <svg class="i" style="font-size:2rem"><use href="#apple"/></svg>
+        <div><small>Download on the</small><b>App Store</b></div>
+      </a>
+      <div class="store disabled" aria-label="Google Play, coming soon">
+        <span class="soon">COMING SOON</span>
+        <svg class="i" style="font-size:1.8rem"><use href="#play"/></svg>
+        <div><small>GET IT ON</small><b>Google Play</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="support">
+  <div class="wrap">
+    <span>© 2026 SpendScope</span>
+    <nav>
+      <a href="/support/">Support</a>
+      <a href="mailto:ignitedcodeart@gmail.com">ignitedcodeart@gmail.com</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
